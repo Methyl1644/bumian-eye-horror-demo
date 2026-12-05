@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>不眠 Eye — 看得见的安心</title>
-<meta name="description" content="不眠 Eye 智能看护摄像头：2K 超清、AI 人形识别、夜视增强，24 小时守护你的家。">
+<title>不眠 Eye — 模拟恐怖互动体验（虚构作品）</title>
+<meta name="description" content="模拟恐怖互动体验：一个从营销网站逐渐变为恐怖场景的虚构作品。页面中的监控画面、事件记录与人物均为虚构演示，非真实监控或真实事件；含突发惊吓画面与音效。">
 <style>
 :root{
   --ink:#0f1720; --muted:#5b6672; --line:#e6e9ee; --soft:#f5f7fa;
@@ -15,7 +15,10 @@
   --ab:0px; --grain:0; --vig:0; --scan:0; --cur:0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:64px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:94px}
+#notice{position:fixed;inset:0 0 auto 0;height:30px;z-index:870;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:#15171b;color:#dfe3e8;font-family:var(--sans);font-size:12px;letter-spacing:.02em;text-align:center;border-bottom:1px solid #30343a}
+#notice b{color:#ffcf6b;font-weight:600}
+#notice .short{display:none}
 body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 body.serif{font-family:var(--serif)}
 ::selection{background:#2f6bff;color:#fff}
@@ -37,7 +40,7 @@ body.noreveal .rv{opacity:1!important;transform:none!important;transition:none!i
 #scan{position:fixed;inset:0;z-index:791;pointer-events:none;opacity:var(--scan);background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 1px,transparent 1px 3px)}
 #cursor{position:fixed;left:0;top:0;z-index:850;pointer-events:none;opacity:var(--cur);transform:translate(var(--mx,0),var(--my,0));font-family:var(--mono);font-size:11px;color:#ff4b4b;white-space:nowrap}
 #cursor i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 12px #ff2b2b;vertical-align:-1px;margin-right:6px}
-#toasts{position:fixed;left:16px;top:76px;z-index:855;display:flex;flex-direction:column;gap:10px;align-items:flex-start;pointer-events:none}
+#toasts{position:fixed;left:16px;top:106px;z-index:855;display:flex;flex-direction:column;gap:10px;align-items:flex-start;pointer-events:none}
 .toast{width:300px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px -12px rgba(15,23,32,.4);animation:tin .35s both}
 .toast b{display:block;font-size:11px;color:#8a94a0;font-weight:600;letter-spacing:.1em}
 .toast span{display:block;font-size:14px;font-weight:600;margin:2px 0}
@@ -66,7 +69,7 @@ body.noreveal .rv{opacity:1!important;transform:none!important;transition:none!i
 body.shaking .pin .stage > *{animation:shake .06s linear infinite}
 
 /* ============ 导航 ============ */
-.nav{position:fixed;inset:0 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .8s,color .8s,border-color .8s}
+.nav{position:fixed;inset:30px 0 auto 0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .8s,color .8s,border-color .8s}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:.02em}
 .logo small{font-size:10px;font-weight:600;color:#98a1ab;letter-spacing:.24em;margin-left:6px}
 .logo-mark{width:28px;height:28px}
@@ -267,7 +270,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);color:#6b7682;font-s
 /* ---- 终局 ---- */
 .finale{height:280vh}
 .finale .stage{background:#000}
-.fcam{position:absolute;left:0;top:0;padding:calc(64px + 2.2vh) 3vw 0;font-family:var(--mono);font-size:clamp(11px,1.1vw,15px);color:#e8edf2;z-index:4}
+.fcam{position:absolute;left:0;top:0;padding:calc(94px + 2.2vh) 3vw 0;font-family:var(--mono);font-size:clamp(11px,1.1vw,15px);color:#e8edf2;z-index:4}
 .fcam .rec{color:#ff3b3b}
 #fface{position:absolute;left:50%;top:50%;height:min(118vh,128vw);aspect-ratio:400/560;transform:translate(-50%,-50%);opacity:0;--fb:.5}
 #fface svg{width:100%;height:100%;filter:brightness(var(--fb)) blur(.4px)}
@@ -305,6 +308,9 @@ body.aber h1,body.aber h2,body.aber h3,body.aber p,body.aber a,body.aber span,bo
   .hero-art{max-width:420px;margin:0 auto}
 }
 @media (max-width:560px){
+  #notice{font-size:11px;letter-spacing:0}
+  #notice .full{display:none}
+  #notice .short{display:inline}
   .grid4{grid-template-columns:1fr}
   .mail{flex-direction:column}
   .toast{width:250px}
@@ -319,6 +325,11 @@ body.aber h1,body.aber h2,body.aber h3,body.aber p,body.aber a,body.aber span,bo
 </style>
 </head>
 <body>
+
+<div id="notice" role="note">
+  <span class="full"><b>模拟恐怖 · 虚构互动体验</b>　本页所有监控画面、事件记录与人物均为虚构演示，非真实监控、非真实事件；含突发惊吓画面与音效，请按需使用右下角「减弱惊吓」开关。</span>
+  <span class="short"><b>模拟恐怖 · 虚构体验</b>　含突发惊吓画面与音效</span>
+</div>
 
 <!-- ============ 复用的"那张脸" ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -549,6 +560,7 @@ body.aber h1,body.aber h2,body.aber h3,body.aber p,body.aber a,body.aber span,bo
       <span>© 2026 不眠科技 · 保留所有权利</span>
       <span class="odd">我们保留你的一切。</span>
     </div>
+    <p style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25);font-size:12px;color:#7b8490;line-height:1.8">免责声明：本站为虚构的互动叙事 / 模拟恐怖作品，不眠 Eye 品牌、产品、监控画面、事件告警、人物与地点均为艺术创作，不存在真实监控、真实事件或真实个人。页面中出现的"遥测"文字仅为剧情效果，不采集、不上传任何用户信息。作品含突发惊吓画面与音效，光敏性癫痫患者及不适人群请谨慎观看。</p>
   </div>
 </footer>
 
